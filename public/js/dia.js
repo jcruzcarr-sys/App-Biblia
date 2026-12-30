@@ -27,8 +27,16 @@ export function ahoraEn(fecha = new Date(), tz) {
 }
 export const archivoFondo = (i, version) => `/fondos/${version === 'rv' ? 'rv' : 'vbl'}-${String(i).padStart(3, '0')}.jpg`;
 
-/** /fondo.jpg?tz=…&modo=1|2&v=rv|vbl → el archivo que corresponde ahora. */
-export function fondoDeAhora(params, tzPorDefecto, fecha = new Date()) {
+export const archivoTexto = (i) => `/textos/${String(i).padStart(3, '0')}.txt`;
+/** La cita que se ve en la pantalla: hasta las 7 sigue puesta la del día anterior. */
+export function enPantalla(fecha = new Date(), tz) {
+  const a = ahoraEn(fecha, tz), antes = ahoraEn(new Date(fecha - 7 * 36e5), tz);
+  return antes.clave < a.clave ? { clave: antes.clave, momento: 'pm' } : a;
+}
+
+/** /fondo.jpg?tz=…&modo=1|2&v=rv|vbl → el archivo que corresponde ahora. /explicacion.txt funciona igual. */
+export function archivoDeAhora(ruta, params, tzPorDefecto, fecha = new Date()) {
   const { clave, momento } = ahoraEn(fecha, params.get('tz') || tzPorDefecto || 'UTC');
-  return archivoFondo(indiceCita(clave, momento, params.get('modo') === '1' ? 1 : 2), params.get('v'));
+  const i = indiceCita(clave, momento, params.get('modo') === '1' ? 1 : 2);
+  return ruta === '/explicacion.txt' ? archivoTexto(i) : archivoFondo(i, params.get('v'));
 }

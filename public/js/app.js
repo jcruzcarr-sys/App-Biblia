@@ -1,4 +1,4 @@
-import { indiceCita, ahoraEn, archivoFondo, HORA_TARDE } from './dia.js';
+import { indiceCita, ahoraEn, enPantalla, archivoFondo, HORA_TARDE } from './dia.js';
 import { E, guardar, PASOS, hechosDe, completo, marcarPaso, diaHecho, racha, sumarDias, copia, restaurar } from './estado.js';
 import { B, cargar, VERSIONES, libro, nombreRef, texto, leerReferencia, buscar, PLANES, diasDelPlan } from './biblia.js';
 import { crearImagen, compartirArchivo } from './imagen.js';
@@ -51,14 +51,14 @@ function verHoy() {
     <header><div><h1>${clave === hoy.clave ? 'Hoy' : mayus(fechaLarga(clave).split(',')[0])}</h1><p>${mayus(fechaLarga(clave))}</p></div>
       <span class="racha" title="Días seguidos">${I('sol')}<b>${r}</b> ${r === 1 ? 'día' : 'días'}</span><a class="redondo" href="#/ajustes" aria-label="Ajustes">${I('ajustes')}</a></header>
     ${E.modo === 2 ? `<div class="segmento" role="group" aria-label="Momento del día">${[['am', 'sol', 'Mañana'], ['pm', 'luna', 'Tarde']].map(([m, ic, n]) => `<button data-a="momento" data-m="${m}" aria-pressed="${m === momento}">${I(ic)}${n}${completo(clave, m) ? I('ok', 'chico') : ''}</button>`).join('')}</div>` : ''}
-    <blockquote class="${c[v].length > 210 ? 'larga' : ''}">${h(c[v])}<cite>${h(c.cita)}</cite></blockquote>
+    <blockquote class="${c[v].length > 210 ? 'larga' : ''}">${h(c[v])}<cite>${h(c.cita)}</cite><span class="bajada">${h(c.simple)}</span></blockquote>
     <a class="boton claro" href="#/momento/${clave}/${momento}/${listo ? 1 : Math.max(0, PASOS.findIndex((p) => !hechos.includes(p)))}">${listo ? 'Volver a leer' : hechos.length ? 'Continuar' : 'Empezar · 4 min'}</a>
   </section>
   <div class="cuerpo">
     <div class="semana">${semana.map((d, i) => { const fut = d > hoy.clave; return `<button data-a="dia" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${h(fechaLarga(d))}${diaHecho(d) ? ', completo' : ''}" aria-pressed="${d === clave}" class="${diaHecho(d) ? 'hecho' : ''} ${d === hoy.clave ? 'hoy' : ''}"><span>${'DLMMJVS'[i]}</span><i>${diaHecho(d) ? I('ok') : +d.slice(8)}</i></button>`; }).join('')}</div>
     <ol class="pasos">${PASOS.map((p, i) => `<li class="${hechos.includes(p) ? 'hecho' : ''}"><a href="#/momento/${clave}/${momento}/${i}"><i>${hechos.includes(p) ? I('ok') : i + 1}</i><span><b>${NOMBRE_PASO[p]}</b><small>${DESC_PASO[p]}</small></span>${I('sig', 'tenue')}</a></li>`).join('')}</ol>
     ${E.plan ? tarjetaPlan() : ''}
-    <a class="tarjeta fila" href="#/fondo"><span class="mini" style="background-image:url(/arte/${c.escena}-m.jpg)"></span><span><b>Ponela en tu pantalla de bloqueo</b><small>Se cambia sola, ${E.modo === 2 ? 'a la mañana y a la tarde' : 'todos los días'}</small></span>${I('sig', 'tenue')}</a>
+    <a class="tarjeta fila" href="#/fondo"><span class="mini" style="background-image:url(/arte/${c.escena}-m.jpg)"></span><span><b>Ponela en tu pantalla de bloqueo</b><small>Con su explicación, sin desbloquear</small></span>${I('sig', 'tenue')}</a>
   </div>`;
 }
 function tarjetaPlan() {
@@ -81,7 +81,7 @@ function verMomento(clave, m, paso) {
   const cuerpo = {
     conexion: () => `<h2 class="pregunta">¿Cómo llegás a este momento?</h2><div class="opciones">${CONEXION.map(([id, n]) => `<button data-a="animo" data-id="${id}" data-k="${clave}.${m}" aria-pressed="${id === an}">${n}</button>`).join('')}</div>${op ? `<p class="respuesta" id="respuesta">${op[3]}</p><a class="enlace" href="#/tema/${op[2]}">Ver citas sobre ${B.base.temas[op[2]].toLowerCase()}</a>` : ''}`,
     versiculo: () => `<blockquote class="centro ${c[v].length > 230 ? 'larga' : ''}">${h(c[v])}<cite>${h(c.cita)}</cite></blockquote>${acciones}<details><summary>${v === 'rv' ? 'Leerlo en español latino' : 'Leerlo en Reina-Valera'}</summary><p>${h(c[otra(v)])}</p></details><a class="enlace" href="#/leer/${refPunto(c).replaceAll('.', '/')}">Ver el capítulo completo</a>`,
-    devocion: () => `<div class="barra"><h2>${h(c.cita)}</h2>${acciones}</div><p class="lectura">${h(c.reflexion)}</p><details><summary>Volver a leer el versículo</summary><p>${h(c[v])}</p></details><p class="origen">Sobre ${h(libro(c.ref.split(' ')[0]).nombre)}: ${h(libro(c.ref.split(' ')[0]).intro)}</p>`,
+    devocion: () => `<div class="barra"><h2>${h(c.cita)}</h2>${acciones}</div><p class="en-simple">${h(c.simple)}</p><p class="lectura">${h(c.reflexion)}</p>${preguntas(c, v).replace(/^<details.*?<\/details>/, '')}`,
     oracion: () => `<div class="barra"><h2>${h(c.cita)}</h2>${acciones}</div><p class="lectura">${h(c.oracion)}</p><button class="enlace" data-a="oracion-nueva">Agregar un pedido propio</button>`,
   }[p]();
   return `<section class="momento" style="background-image:linear-gradient(180deg,${e.color}e6,${e.color}b3 55%,${e.color}40),url(/arte/${c.escena}.jpg)">
@@ -90,6 +90,23 @@ function verMomento(clave, m, paso) {
     <div class="contenido">${cuerpo}</div>
     <footer>${hayVoz && p !== 'conexion' ? `<button class="pastilla" data-a="oir-cita" data-i="${c.i}" data-p="${p}">${I('oir')}<span>Escuchar</span></button>` : '<span></span>'}<button class="boton claro" data-a="avanzar" data-k="${clave}" data-m="${m}" data-p="${paso}" ${p === 'conexion' && !an ? 'disabled' : ''}>${paso === 3 ? 'Amén' : 'Seguir'}</button></footer>
   </section>`;
+}
+
+// ───────── Explicación de la cita que está en la pantalla (la abre el botón del iPhone)
+const libroDe = (c) => libro(c.ref.split(' ')[0]);
+const pregunta = (t, cuerpo, abierta) => `<details class="pregunta-r" ${abierta ? 'open' : ''}><summary>${t}</summary><p>${h(cuerpo)}</p></details>`;
+const preguntas = (c, v, abierta) => { const l = libroDe(c); return pregunta('¿Qué quiere decir?', c.reflexion, abierta) + pregunta(`¿Qué es ${h(l.nombre)}?`, l.intro) + pregunta('¿Quién lo escribió?', l.quien) + pregunta('¿Por qué se escribió?', l.porque) + pregunta('¿Qué hago hoy con esto?', c.hoy) + pregunta(v === 'rv' ? '¿Cómo lo dice en español latino?' : '¿Cómo lo dice la Reina-Valera?', c[otra(v)]); };
+const formPreguntar = (cita, texto) => `<form class="preguntar" data-f="preguntar" data-cita="${h(cita)}" data-texto="${h(texto)}"><label for="duda">¿Te quedó otra duda?</label><div class="agregar"><input id="duda" name="t" maxlength="300" placeholder="Escribila con tus palabras" autocomplete="off" required><button class="redondo lleno" aria-label="Preguntar">${I('sig')}</button></div><small>Se abre en Claude, una inteligencia artificial, con tu propia cuenta. Puede equivocarse.</small></form>`;
+function verAhora(modo, v, paso) {
+  modo = modo === '1' || modo === '2' ? +modo : E.modo; v = ['rv', 'vbl'].includes(v) ? v : versionUna();
+  let { clave, momento } = enPantalla(); if (modo === 1) momento = 'am';
+  const atras = paso === 'anterior';
+  if (atras) { if (modo === 2 && momento === 'pm') momento = 'am'; else { clave = sumarDias(clave, -1); if (modo === 2) momento = 'pm'; } }
+  const c = B.base.citas[indiceCita(clave, momento, modo)], e = escena(c.escena);
+  return `<section class="heroe corto" style="background-image:linear-gradient(180deg,${e.color}d9,${e.color}a6),url(/arte/${c.escena}-m.jpg)"><header><div><h1>${h(c.cita)}</h1><p>${mayus(fechaLarga(clave))}${modo === 2 ? (momento === 'am' ? ', a la mañana' : ', a la tarde') : ''}</p></div><a class="redondo" href="#/hoy" aria-label="Ir a Hoy">${I('cerrar')}</a></header><blockquote class="larga">${h(c[v])}</blockquote></section>
+  <div class="cuerpo"><p class="simple"><small>En simple</small>${h(c.simple)}</p>${preguntas(c, v, true)}${formPreguntar(c.cita, c[v])}
+    <div class="doble"><a class="boton suave" href="#/leer/${refPunto(c).replaceAll('.', '/')}">Ver el capítulo</a><a class="boton suave" href="#/momento/${clave}/${momento}/3">Orar</a></div>
+    <a class="enlace" href="#/ahora/${modo}/${v}${atras ? '' : '/anterior'}">${atras ? 'Ver la cita más nueva' : '¿Tu pantalla muestra otra? Ver la cita anterior'}</a></div>`;
 }
 
 // ───────── Biblia
@@ -108,7 +125,7 @@ const cabeza = (t, atras) => `<header class="titulo sub"><a class="redondo" href
 function verLibro(id) {
   const l = libro(id); if (!l) return ir('biblia', true), '';
   testamento = B.base.libros.indexOf(l) < 39 ? 'AT' : 'NT';
-  return `<div class="cuerpo">${cabeza(l.nombre, 'biblia')}<p class="intro">${h(l.intro)}</p><div class="capitulos">${Array.from({ length: l.caps }, (_, i) => `<a href="#/leer/${id}/${i + 1}" class="${E.leidos[`${id}.${i + 1}`] ? 'leido' : ''}">${i + 1}</a>`).join('')}</div></div>`;
+  return `<div class="cuerpo">${cabeza(l.nombre, 'biblia')}<p class="intro">${h(l.intro)}</p><div class="origen-libro">${pregunta('¿Quién lo escribió?', l.quien)}${pregunta('¿Por qué se escribió?', l.porque)}</div><div class="capitulos">${Array.from({ length: l.caps }, (_, i) => `<a href="#/leer/${id}/${i + 1}" class="${E.leidos[`${id}.${i + 1}`] ? 'leido' : ''}">${i + 1}</a>`).join('')}</div></div>`;
 }
 async function verCapitulo(id, cap, ver) {
   const l = libro(id); cap = +cap; if (!l || !(cap >= 1 && cap <= l.caps)) return ir('biblia', true), '';
@@ -133,10 +150,11 @@ const COLORES = { sol: 'Amarillo', coral: 'Coral', mar: 'Celeste', oliva: 'Verde
 async function hojaVersiculo(ref) {
   await cargar('notas').catch(() => {});
   const fav = E.favoritos.includes(ref), v = versionUna(), t = texto(v, ref) || texto(otra(v), ref), alt = E.version !== 'ambas' && B[otra(v)] ? texto(otra(v), ref) : '', notas = B.notas?.[ref];
-  abrir(`<h2>${h(nombreRef(ref))}</h2><p class="cita-hoja">${h(t)}</p>
+  const lb = libro(ref.split('.')[0]), expl = B.base.citas.find((c) => { const [l, cv] = c.ref.split(' '), [cp, vv] = cv.split(':'), [a, z = a] = vv.split('-'), [l2, c2, n2] = ref.split('.'); return l === l2 && cp === c2 && +n2 >= +a && +n2 <= +z; });
+  abrir(`<h2>${h(nombreRef(ref))}</h2><p class="cita-hoja">${h(t)}</p>${expl ? `<p class="simple"><small>En simple</small>${h(expl.simple)}</p>${pregunta('¿Qué quiere decir?', expl.reflexion)}` : ''}${pregunta(`¿De dónde sale ${h(lb.nombre)}?`, `${lb.intro} ${lb.quien} ${lb.porque}`)}
     ${alt ? `<details><summary>${VERSIONES[otra(v)]}</summary><p>${h(alt)}</p></details>` : ''}${notas ? `<details><summary>Nota de los traductores</summary>${notas.map((x) => `<p>${h(x)}</p>`).join('')}</details>` : ''}
     <div class="colores" role="group" aria-label="Resaltar">${Object.entries(COLORES).map(([k, n]) => `<button class="c-${k}" data-a="marcar" data-r="${ref}" data-c="${k}" aria-label="${n}" aria-pressed="${E.marcas[ref] === k}"></button>`).join('')}<button data-a="marcar" data-r="${ref}" data-c="" aria-label="Quitar color">${I('cerrar')}</button></div>
-    <div class="botonera"><button data-a="fav" data-r="${ref}" aria-pressed="${fav}">${I('corazon', fav ? 'lleno' : '')}${fav ? 'Guardado' : 'Guardar'}</button><button data-a="nota" data-r="${ref}">${I('nota')}Nota</button><button data-a="copiar" data-r="${ref}">${I('copiar')}Copiar</button><button data-a="imagen" data-r="${ref}">${I('imagen')}Imagen</button></div>`);
+    <div class="botonera"><button data-a="fav" data-r="${ref}" aria-pressed="${fav}">${I('corazon', fav ? 'lleno' : '')}${fav ? 'Guardado' : 'Guardar'}</button><button data-a="nota" data-r="${ref}">${I('nota')}Nota</button><button data-a="copiar" data-r="${ref}">${I('copiar')}Copiar</button><button data-a="imagen" data-r="${ref}">${I('imagen')}Imagen</button></div>${formPreguntar(nombreRef(ref), t)}`);
 }
 async function verBuscar(q) {
   q = decodeURIComponent(q || ''); const v = versionUna(), r = leerReferencia(q);
@@ -171,7 +189,7 @@ function verOrar() {
 function verTema(t) {
   if (!B.base.temas[t]) return ir('orar', true), '';
   const v = versionUna();
-  return `<div class="cuerpo">${cabeza(B.base.temas[t], 'orar')}${B.base.citas.map((c, i) => ({ c, i })).filter((x) => x.c.tema === t).map(({ c, i }) => `<article class="tarjeta cita"><p class="biblico">${h(c[v])}</p><b>${h(c.cita)}</b><details><summary>Qué quiere decir</summary><p>${h(c.reflexion)}</p><p class="oracion">${h(c.oracion)}</p></details><div class="acciones"><button data-a="fav-cita" data-i="${i}" aria-pressed="${E.favoritos.includes('c.' + i)}" aria-label="Guardar">${I('corazon', E.favoritos.includes('c.' + i) ? 'lleno' : '')}</button><button data-a="imagen-cita" data-i="${i}" aria-label="Compartir como imagen">${I('compartir')}</button></div></article>`).join('')}</div>`;
+  return `<div class="cuerpo">${cabeza(B.base.temas[t], 'orar')}${B.base.citas.map((c, i) => ({ c, i })).filter((x) => x.c.tema === t).map(({ c, i }) => `<article class="tarjeta cita"><p class="biblico">${h(c[v])}</p><b>${h(c.cita)}</b><p class="en-simple">${h(c.simple)}</p><details><summary>Qué quiere decir</summary><p>${h(c.reflexion)}</p><p class="oracion">${h(c.oracion)}</p></details><div class="acciones"><button data-a="fav-cita" data-i="${i}" aria-pressed="${E.favoritos.includes('c.' + i)}" aria-label="Guardar">${I('corazon', E.favoritos.includes('c.' + i) ? 'lleno' : '')}</button><button data-a="imagen-cita" data-i="${i}" aria-label="Compartir como imagen">${I('compartir')}</button></div></article>`).join('')}</div>`;
 }
 
 // ───────── Guardado
@@ -192,7 +210,8 @@ async function verGuardado() {
 }
 
 // ───────── Fondo de pantalla
-const urlFondo = () => `${location.origin}/fondo.jpg?modo=${E.modo}&v=${versionUna()}&tz=${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+const params = () => `?modo=${E.modo}&v=${versionUna()}&tz=${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+const URLS = { fondo: () => location.origin + '/fondo.jpg' + params(), explicacion: () => location.origin + '/explicacion.txt' + params(), ahora: () => `${location.origin}/#/ahora/${E.modo}/${versionUna()}` };
 function verFondo() {
   const hoy = ahoraEn(), v = versionUna(), ms = E.modo === 1 ? ['am'] : ['am', 'pm'], android = /Android/i.test(navigator.userAgent);
   const tel = (m) => { const c = citaDe(hoy.clave, m), f = archivoFondo(c.i, v); return `<figure><div class="telefono"><img src="${f}" alt="Fondo con ${h(c.cita)}" width="1290" height="2796"><span class="reloj" aria-hidden="true"><small>${h(new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }))}</small>${m === 'am' ? '7:00' : '14:00'}</span></div><figcaption>${E.modo === 1 ? 'Hoy' : m === 'am' ? 'Mañana' : 'Tarde'}</figcaption><button class="pastilla" data-a="bajar" data-f="${f}">${I('bajar')}Guardar</button></figure>`; };
@@ -200,13 +219,13 @@ function verFondo() {
     <div class="segmento suelto" role="group" aria-label="Cuántas citas por día">${[[1, 'Una por día'], [2, 'Mañana y tarde']].map(([n, t]) => `<button data-a="modo" data-n="${n}" aria-pressed="${E.modo === n}">${t}</button>`).join('')}</div>
     <div class="telefonos">${ms.map(tel).join('')}</div>
     <h2 class="seccion">Que se cambie solo</h2>
-    ${android ? `<p class="intro">En Android podés hacerlo con una app de automatización, como MacroDroid: creá una regla por horario que descargue esta dirección y la ponga como fondo de la pantalla de bloqueo. O guardá la imagen y ponela a mano.</p>${copiarDireccion()}` : `<p class="intro">Se configura una sola vez, en unos cinco minutos, con <b>Atajos</b>, una app de Apple que ya viene en el iPhone.</p>
-    ${copiarDireccion()}
-    <h3>1. Creá el atajo</h3><ol class="guia"><li>Abrí <b>Atajos</b> y tocá <b>+</b> arriba a la derecha.</li><li>Buscá la acción <b>Obtener contenido de URL</b> y agregala. Pegá la dirección que copiaste.</li><li>Buscá <b>fondo de pantalla</b> y agregá la acción que <b>define o cambia la foto</b> del fondo. Tiene que usar el resultado del paso anterior.</li><li>En las opciones de esa acción (la flechita), dejá elegida solo la <b>pantalla de bloqueo</b> y apagá <b>Mostrar vista previa</b> y <b>Recortar al sujeto</b>, si aparecen.</li><li>Ponele de nombre <b>Luz Diaria</b> y tocá <b>▶</b> para probarlo. La primera vez, aceptá los permisos.</li></ol>
-    <h3>2. Ponele horario</h3><ol class="guia"><li>En Atajos, andá a <b>Automatización</b> y tocá <b>+</b>.</li><li>Elegí <b>Hora del día</b>, <b>7:00</b>, <b>Diariamente</b>.</li><li>Marcá <b>Ejecutar inmediatamente</b>, para que no te pregunte cada vez.</li><li>Elegí el atajo <b>Luz Diaria</b>.</li>${E.modo === 2 ? `<li>Repetí estos pasos con las <b>${HORA_TARDE}:05</b> para la cita de la tarde.</li>` : ''}</ol>
-    <details class="ayuda"><summary>Si algo no funciona</summary><p><b>No cambia el fondo:</b> mantené apretada la pantalla de bloqueo, tocá + y creá una de tipo <b>Fotos</b>. Dejala elegida y ejecutá el atajo de nuevo.</p><p><b>Pregunta antes de cambiar:</b> abrí la automatización y revisá que diga «Ejecutar inmediatamente».</p><p><b>Los nombres no coinciden:</b> pueden variar un poco según la versión de iOS. Hace falta iOS 16.2 o posterior.</p><p><b>Cambiaste de traducción o de una cita a dos:</b> copiá la dirección nueva y reemplazala en el atajo.</p></details>`}</div>`;
+    ${android ? `<p class="intro">En Android podés hacerlo con una app de automatización, como MacroDroid: creá una regla por horario que descargue esta dirección y la ponga como fondo de la pantalla de bloqueo. O guardá la imagen y ponela a mano.</p>${copiarDireccion('fondo')}` : `<p class="intro">Se configura una sola vez, en unos diez minutos, con <b>Atajos</b>, una app de Apple que ya viene en el iPhone.</p>
+    <h3>1. Creá el atajo</h3>${copiarDireccion('fondo', 'Dirección del fondo')}<ol class="guia"><li>Abrí <b>Atajos</b> y tocá <b>+</b> arriba a la derecha.</li><li>Buscá la acción <b>Obtener contenido de URL</b> y agregala. Pegá la dirección que copiaste.</li><li>Buscá <b>fondo de pantalla</b> y agregá la acción que <b>define o cambia la foto</b> del fondo. Tiene que usar el resultado del paso anterior.</li><li>En las opciones de esa acción (la flechita), dejá elegida solo la <b>pantalla de bloqueo</b> y apagá <b>Mostrar vista previa</b> y <b>Recortar al sujeto</b>, si aparecen.</li></ol><h3>2. Sumale la explicación, sin desbloquear</h3><p class="intro">Te llega como notificación a la pantalla bloqueada. Mantenela apretada para leerla completa.</p>${copiarDireccion('explicacion', 'Dirección de la explicación')}<ol class="guia"><li>En el mismo atajo, abajo de todo, agregá otra vez <b>Obtener contenido de URL</b> y pegá esta segunda dirección.</li><li>Agregá <b>Mostrar notificación</b>. Borrá el texto de ejemplo y elegí la variable <b>Contenido de la URL</b>, la del paso anterior.</li><li>Ponele de nombre <b>Luz Diaria</b> y tocá <b>▶</b> para probarlo. La primera vez, aceptá los permisos.</li></ol>
+    <h3>3. Ponele horario</h3><ol class="guia"><li>En Atajos, andá a <b>Automatización</b> y tocá <b>+</b>.</li><li>Elegí <b>Hora del día</b>, <b>7:00</b>, <b>Diariamente</b>.</li><li>Marcá <b>Ejecutar inmediatamente</b>, para que no te pregunte cada vez.</li><li>Elegí el atajo <b>Luz Diaria</b>.</li>${E.modo === 2 ? `<li>Repetí estos pasos con las <b>${HORA_TARDE}:05</b> para la cita de la tarde.</li>` : ''}</ol>
+    <h3>4. Un botón para entender la cita</h3><p class="intro">El iPhone no deja tocar el fondo en sí, pero un botón puede abrir la explicación con todas las preguntas. Te pide Face ID y la abre directo.</p>${copiarDireccion('ahora', 'Dirección del botón')}<ol class="guia"><li>En Atajos, creá otro atajo con la acción <b>Abrir URL</b>, pegá esta dirección y ponele de nombre <b>Explicame</b>.</li><li>Elegí cómo abrirlo:<br><b>Dos toques atrás del teléfono:</b> Ajustes, Accesibilidad, Tocar, Tocar atrás.<br><b>Botón de acción</b>, si tu iPhone lo tiene: Ajustes, Botón de acción, Atajo.<br><b>En la pantalla bloqueada</b>, con iOS 18 o posterior: mantenela apretada, tocá Personalizar y cambiá la linterna o la cámara por el atajo.</li></ol><a class="boton suave ancho" href="#/ahora">Ver cómo queda</a>
+    <details class="ayuda"><summary>Si algo no funciona</summary><p><b>No cambia el fondo:</b> mantené apretada la pantalla de bloqueo, tocá + y creá una de tipo <b>Fotos</b>. Dejala elegida y ejecutá el atajo de nuevo.</p><p><b>No aparece la explicación:</b> en Ajustes, Notificaciones, Atajos, activá <b>Pantalla bloqueada</b> y poné las previsualizaciones en <b>Siempre</b>. Si ya desbloqueaste el teléfono, deslizá hacia arriba en la pantalla bloqueada para volver a verla.</p><p><b>Pregunta antes de cambiar:</b> abrí la automatización y revisá que diga «Ejecutar inmediatamente».</p><p><b>Los nombres no coinciden:</b> pueden variar un poco según la versión de iOS. Hace falta iOS 16.2 o posterior.</p><p><b>Cambiaste de traducción o de una cita a dos:</b> copiá de nuevo las direcciones y reemplazalas en los atajos.</p></details>`}</div>`;
 }
-const copiarDireccion = () => `<div class="direccion"><code>${h(urlFondo())}</code><button class="boton" data-a="copiar-url">${I('copiar')}Copiar dirección</button></div>`;
+const copiarDireccion = (k, t = 'Dirección') => `<div class="direccion"><b>${t}</b><code>${h(URLS[k]())}</code><button class="boton" data-a="copiar-url" data-k="${k}">${I('copiar')}Copiar</button></div>`;
 
 // ───────── Ajustes
 function verAjustes() {
@@ -227,8 +246,8 @@ const cerrar = () => hoja.open && hoja.close();
 hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrar(); });
 
 // ───────── Navegación
-const RUTAS = { hoy: verHoy, momento: verMomento, biblia: verBiblia, libro: verLibro, leer: verCapitulo, buscar: verBuscar, plan: verPlan, orar: verOrar, tema: verTema, guardado: verGuardado, fondo: verFondo, ajustes: verAjustes };
-const TAB = { hoy: 'hoy', biblia: 'biblia', libro: 'biblia', leer: 'biblia', buscar: 'biblia', plan: 'biblia', orar: 'orar', tema: 'orar', guardado: 'guardado', fondo: 'fondo' };
+const RUTAS = { hoy: verHoy, ahora: verAhora, momento: verMomento, biblia: verBiblia, libro: verLibro, leer: verCapitulo, buscar: verBuscar, plan: verPlan, orar: verOrar, tema: verTema, guardado: verGuardado, fondo: verFondo, ajustes: verAjustes };
+const TAB = { hoy: 'hoy', ahora: 'hoy', biblia: 'biblia', libro: 'biblia', leer: 'biblia', buscar: 'biblia', plan: 'biblia', orar: 'orar', tema: 'orar', guardado: 'guardado', fondo: 'fondo' };
 const posicion = {}; let turno = 0;
 async function pintar(mantener) {
   const yo = ++turno, [r, ...a] = location.hash.replace(/^#\//, '').split('/'), ruta = RUTAS[r] ? r : 'hoy';
@@ -298,7 +317,7 @@ const A = {
   'pedido-borrar': (d) => { const i = E.oraciones.findIndex((x) => x.id === d.id); if (i >= 0) E.oraciones.splice(i, 1); guardar(); pintar(true); avisar('Pedido borrado'); },
   filtro: (d) => { filtro = d.k; pintar(true); }, modo: (d) => { E.modo = +d.n; guardar(); pintar(true); },
   bajar: async (d, b) => { b.disabled = true; try { const r = await fetch(d.f); if (!r.ok) throw 0; await compartirArchivo(new File([await r.blob()], 'luz-diaria.jpg', { type: 'image/jpeg' })); } catch { avisar('No se pudo descargar la imagen'); } b.disabled = false; },
-  'copiar-url': () => copiarTexto(urlFondo(), 'Dirección copiada. Ahora abrí Atajos.'),
+  'copiar-url': (d) => copiarTexto(URLS[d.k](), 'Dirección copiada. Ahora abrí Atajos.'),
   ajuste: (d) => { E[d.k] = ['modo', 'letra'].includes(d.k) ? +d.v : d.v; guardar(); aplicarAspecto(); pintar(true); },
   exportar: () => compartirArchivo(new File([copia()], `luz-diaria-${ahoraEn().clave}.json`, { type: 'application/json' })),
   cerrar, reintentar: () => pintar(),
@@ -312,6 +331,10 @@ document.addEventListener('submit', (e) => {
   const f = e.target, t = new FormData(f); e.preventDefault();
   if (f.dataset.f === 'buscar') { const q = t.get('q').trim(); if (!q) return; const r = leerReferencia(q); if (r?.exacta) ir(`leer/${r.l}/${r.c}${r.v ? '/' + r.v : ''}`); else ir('buscar/' + encodeURIComponent(q)); }
   if (f.dataset.f === 'pedido') { const x = t.get('t').trim(); if (!x) return; E.oraciones.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: x, f: new Date().toISOString(), ok: false }); guardar(); cerrar(); avisar('Pedido agregado'); pintar(true); }
+  if (f.dataset.f === 'preguntar') {
+    const q = `Explicame en español rioplatense, simple y bajado a tierra, sobre ${f.dataset.cita}: «${f.dataset.texto}». Mi pregunta: ${t.get('t').trim()}`;
+    open(`https://claude.ai/new?q=${encodeURIComponent(q)}`, '_blank', 'noopener'); navigator.clipboard?.writeText(q).then(() => avisar('También copiamos tu pregunta'), () => {}); f.reset();
+  }
   if (f.dataset.f === 'nota') { const x = t.get('t').trim(); if (x) E.notas[f.dataset.r] = x; else delete E.notas[f.dataset.r]; guardar(); cerrar(); avisar(x ? 'Nota guardada' : 'Nota borrada'); pintar(true); }
 });
 document.addEventListener('change', async (e) => { if (e.target.dataset.c !== 'importar' || !e.target.files[0]) return; const ok = restaurar(await e.target.files[0].text()); aplicarAspecto(); pintar(); avisar(ok ? 'Copia restaurada' : 'Ese archivo no es una copia de Luz Diaria'); });

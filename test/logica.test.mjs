@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { indiceCita, ahoraEn, fondoDeAhora, escenaDe, TOTAL } from '../public/js/dia.js';
-import { armarCitas, limpiar, LIBROS } from '../scripts/citas.mjs';
+import { indiceCita, ahoraEn, enPantalla, archivoDeAhora, escenaDe, TOTAL } from '../public/js/dia.js';
+import { armarCitas, explicacion, limpiar, LIBROS } from '../scripts/citas.mjs';
 import { ESCENAS } from '../scripts/escenas.mjs';
 import { leerReferencia, diasDelPlan, PLANES, buscar, B } from '../public/js/biblia.js';
 import { validarCopia, sumarDias } from '../public/js/estado.js';
@@ -13,7 +13,7 @@ const libros = LIBROS.map((l) => ({ ...l, caps: rv[l.id].length }));
 
 test('hay 180 citas distintas y completas en las dos traducciones', () => {
   const c = armarCitas(); assert.equal(c.length, TOTAL); assert.equal(new Set(c.map((x) => x.ref)).size, TOTAL);
-  for (const x of c) { assert.ok(x.reflexion && x.oracion.endsWith('Amén.'), x.ref); assert.ok(x.rv.length > 15 && x.vbl.length > 15, x.ref); }
+  for (const x of c) { assert.ok(x.simple.length < 90 && x.hoy && explicacion(x).startsWith(x.cita), x.ref); assert.ok(x.reflexion && x.oracion.endsWith('Amén.'), x.ref); assert.ok(x.rv.length > 15 && x.vbl.length > 15, x.ref); }
   for (const e of c) assert.ok(ESCENAS.some((s) => s.id === e.escena));
 });
 test('90 días seguidos sin repetir ninguna cita (dos por día) y 180 con una', () => {
@@ -29,12 +29,21 @@ test('respeta el huso horario y el cambio de las 14 h', () => {
   assert.deepEqual(ahoraEn(new Date('2026-12-31T02:30:00Z'), 'America/Argentina/Buenos_Aires'), { clave: '2026-12-30', momento: 'pm' });
   assert.equal(ahoraEn(new Date('2026-12-30T16:59:00Z'), 'America/Argentina/Buenos_Aires').momento, 'am');
   assert.equal(ahoraEn(new Date('2026-12-30T17:00:00Z'), 'America/Argentina/Buenos_Aires').momento, 'pm');
-  assert.doesNotThrow(() => fondoDeAhora(new URLSearchParams('tz=../../x'), 'UTC'));
+  assert.doesNotThrow(() => archivoDeAhora('/fondo.jpg', new URLSearchParams('tz=../../x'), 'UTC'));
 });
 test('/fondo.jpg entrega el archivo del momento y nunca se guarda en caché', async (t) => {
   t.mock.method(globalThis, 'fetch', async (u) => new Response(String(new URL(u).pathname)));
   const r = await fondo(new Request('https://x.test/fondo.jpg?v=vbl&tz=UTC'), {});
   assert.match(await r.text(), /^\/fondos\/vbl-\d{3}\.jpg$/); assert.equal(r.headers.get('cache-control'), 'no-store'); assert.equal(r.headers.get('content-type'), 'image/jpeg');
+});
+test('/explicacion.txt corresponde a la misma cita que el fondo', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (u) => new Response(String(new URL(u).pathname)));
+  const [f, x] = await Promise.all(['fondo.jpg', 'explicacion.txt'].map((r) => fondo(new Request(`https://x.test/${r}?tz=UTC`), {})));
+  assert.match(x.headers.get('content-type'), /text\/plain/); assert.equal((await f.text()).match(/\d{3}/)[0], (await x.text()).match(/\d{3}/)[0]);
+});
+test('de madrugada, el botón explica la cita que sigue en pantalla', () => {
+  const en = (h) => enPantalla(new Date(`2026-12-31T${h}:00-03:00`), 'America/Argentina/Buenos_Aires');
+  assert.deepEqual(en('06:59'), { clave: '2026-12-30', momento: 'pm' }); assert.deepEqual(en('07:00'), { clave: '2026-12-31', momento: 'am' }); assert.equal(en('15:00').momento, 'pm');
 });
 test('la Biblia está entera: 66 libros y 1189 capítulos', () => {
   for (const b of [rv, vbl]) { assert.equal(Object.keys(b).length, 66); assert.equal(Object.values(b).flat().length, 1189); assert.ok(Object.values(b).flat(2).length > 31000); }

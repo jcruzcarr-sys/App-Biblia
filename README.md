@@ -3,6 +3,7 @@
 Una cita de la Biblia cada mañana y cada tarde en la pantalla de bloqueo, con la Biblia completa para leer sin conexión. En español rioplatense.
 
 - **Hoy**: cita de la mañana y de la tarde, con cuatro pasos (conexión, versículo, devoción y oración) y racha de días.
+- **Explicación**: cada cita tiene una bajada en simple, qué quiere decir, de qué libro sale, quién lo escribió y por qué, y algo para hacer hoy. Llega como notificación (`/explicacion.txt`) y se abre con un botón (`/#/ahora`).
 - **Biblia**: 66 libros en dos traducciones, búsqueda, notas, resaltados, lectura en voz alta y planes de lectura.
 - **Orar**: oración del día, pedidos propios y 180 citas explicadas, por tema.
 - **Fondo**: `/fondo.jpg` devuelve siempre la imagen del momento. Un atajo del iPhone la pone sola en la pantalla de bloqueo.
@@ -29,7 +30,8 @@ Está lista para Netlify (`netlify.toml`): compila con `npm run build` y publica
 | Qué | Dónde |
 |---|---|
 | Citas, explicaciones y oraciones | `contenido/citas-*.txt` (`REF\|explicación\|oración`, 15 por tema) |
-| Presentación de cada libro | `contenido/libros.txt` |
+| Bajada en simple y acción del día | `contenido/bajadas.txt` (`REF\|en simple\|para hoy`) |
+| Presentación y origen de cada libro | `contenido/libros.txt` y `contenido/contexto.txt` |
 | Paisajes | `scripts/escenas.mjs`, y después `npm run arte` |
 | Orden de las citas y hora de la tarde | `public/js/dia.js` |
 

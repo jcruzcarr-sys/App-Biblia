@@ -1,8 +1,9 @@
 // Arma dist/: la app, los datos y los fondos. Es un sitio estático.
-import { cpSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { armarCitas, LIBROS, TEMAS } from './citas.mjs';
+import { armarCitas, explicacion, LIBROS, TEMAS } from './citas.mjs';
 import { ESCENAS } from './escenas.mjs';
+import { archivoTexto } from '../public/js/dia.js';
 import { hacerFondos } from './fondos.mjs';
 process.chdir(new URL('..', import.meta.url).pathname);
 const sinFondos = process.argv.includes('--sin-fondos'); // para probar cambios de la app sin redibujar
@@ -14,8 +15,10 @@ writeFileSync('dist/datos/base.json', JSON.stringify({
   citas, temas: TEMAS, libros: LIBROS.map((l) => ({ ...l, caps: rv[l.id].length })),
   escenas: ESCENAS.map(({ id, nombre, color, momento }) => ({ id, nombre, color, momento })),
 }));
+mkdirSync('dist/textos', { recursive: true });
+citas.forEach((c, i) => writeFileSync('dist' + archivoTexto(i), explicacion(c)));
 const listar = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? listar(p) : [p.slice(4)]; });
-const archivos = listar('dist').filter((f) => f !== '/sw.js' && !f.startsWith('/fondos/'));
+const archivos = listar('dist').filter((f) => f !== '/sw.js' && !/^\/(fondos|textos)\//.test(f));
 const nucleo = archivos.filter((f) => !/^\/datos\/(rv|vbl|notas|titulos)/.test(f) && !/^\/arte\/[a-z-]+(?<!-m)\.jpg$/.test(f) && f !== '/index.html');
 const huella = createHash('sha1'); archivos.forEach((f) => huella.update(f).update(readFileSync('dist' + f)));
 const huellaDatos = createHash('sha1'); archivos.filter((f) => /^\/(datos|arte)\//.test(f)).forEach((f) => huellaDatos.update(readFileSync('dist' + f)));

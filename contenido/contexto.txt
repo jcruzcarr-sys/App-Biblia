@@ -1,0 +1,66 @@
+GEN|La tradición se lo atribuye a Moisés. Reúne relatos muy antiguos que se contaban de padres a hijos.|Para que Israel supiera de dónde venía: quién hizo el mundo y por qué Dios eligió a su familia. "Génesis" quiere decir "origen".
+EXO|La tradición se lo atribuye a Moisés, protagonista de la historia.|Para no olvidar que habían sido esclavos y que Dios los liberó. "Éxodo" quiere decir "salida": la salida de Egipto.
+LEV|La tradición se lo atribuye a Moisés.|Para enseñarle a un pueblo recién liberado a vivir cerca de Dios. El nombre viene de los levitas, los encargados del culto.
+NUM|La tradición se lo atribuye a Moisés.|Para contar los años en el desierto y lo que se aprendió ahí. Se llama así por los censos: cuenta a la gente dos veces.
+DEU|Reúne los últimos discursos de Moisés, dichos antes de entrar a la tierra prometida.|Para que la nueva generación no se olvidara de Dios cuando le fuera bien. "Deuteronomio" quiere decir "segunda ley".
+JOS|Es anónimo. Lleva el nombre de Josué, el líder que siguió a Moisés.|Para mostrar que Dios cumplió su promesa de darles una tierra.
+JDG|Es anónimo. Los "jueces" eran líderes que defendían al pueblo.|Para mostrar qué pasa cuando cada uno hace lo que le parece, y cómo Dios vuelve a ayudar.
+RUT|Es anónimo. Ocurre en la época de los jueces.|Para mostrar a Dios obrando en una familia común, y que una extranjera también tiene lugar en su pueblo.
+1SA|Es anónimo. Lleva el nombre de Samuel, el profeta que ungió a los dos primeros reyes.|Para contar cómo Israel pidió un rey y qué pasó con Saúl y con David.
+2SA|Es anónimo. Continúa el primer libro de Samuel.|Para contar el reinado de David sin esconder sus errores.
+1KI|Es anónimo. Se terminó de escribir en tiempos del exilio.|Para explicar cómo un reino poderoso se dividió al alejarse de Dios.
+2KI|Es anónimo. Se terminó de escribir en tiempos del exilio.|Para responder una pregunta dolorosa: ¿por qué perdimos nuestra tierra?
+1CH|Es anónimo; la tradición lo relaciona con Esdras. Se escribió después del exilio.|Para que quienes volvían a empezar recordaran su historia y su identidad.
+2CH|Es anónimo; la tradición lo relaciona con Esdras. Se escribió después del exilio.|Para animar al pueblo a volver a Dios, mirando los aciertos y errores de sus reyes.
+EZR|Se relaciona con Esdras, sacerdote y maestro de la ley.|Para contar cómo volvieron del exilio en Babilonia y reconstruyeron el templo.
+NEH|Buena parte está contada por el propio Nehemías, que servía al rey de Persia.|Para mostrar cómo se reconstruyó una ciudad en ruinas y también la fe de su gente.
+EST|Es anónimo. Ocurre en Persia, durante el imperio de Asuero.|Para contar cómo se salvó el pueblo judío y por qué celebra la fiesta de Purim.
+JOB|Es anónimo y muy difícil de fechar.|Para hacerse una pregunta de siempre: ¿por qué sufre la gente buena?
+PSA|Son de varios autores. Muchos se relacionan con David; otros, con Asaf o los hijos de Coré.|Para orar y cantar, solos o en el templo. "Salmos" son canciones con música.
+PRO|Muchos se relacionan con el rey Salomón, y otros con distintos sabios.|Para enseñar, sobre todo a los jóvenes, a vivir con sensatez. Son consejos generales, no promesas automáticas.
+ECC|Habla "el Predicador", a quien la tradición relaciona con Salomón.|Para pensar qué sentido tiene la vida cuando todo parece pasar tan rápido.
+SNG|La tradición lo relaciona con Salomón.|Para celebrar el amor de pareja. Muchos también lo leyeron como imagen del amor de Dios.
+ISA|Lleva el nombre de Isaías, profeta en Jerusalén unos 700 años antes de Cristo. Muchos estudiosos creen que otras manos completaron la segunda parte.|Primero, para advertir a un pueblo que se había vuelto injusto. Después, para consolar a los que sufrían el exilio.
+JER|Jeremías, profeta unos 600 años antes de Cristo. Le dictaba sus mensajes a su secretario, Baruc.|Para advertir que Jerusalén iba a caer y dar esperanza a quienes fueron llevados a Babilonia.
+LAM|Es anónimo; la tradición se lo atribuye a Jeremías.|Para llorar juntos la destrucción de Jerusalén. Muestra que a Dios también se le puede llevar el dolor.
+EZK|Ezequiel, sacerdote llevado al exilio en Babilonia.|Para que los exiliados supieran que Dios seguía con ellos, aun lejos de su tierra.
+DAN|Lleva el nombre de Daniel, un joven judío en la corte de Babilonia.|Para animar a quienes vivían bajo imperios poderosos a mantenerse fieles.
+HOS|Oseas, profeta en el reino del norte.|Para mostrar que Dios sigue amando a un pueblo que le fue infiel.
+JOL|Joel, un profeta del que se sabe muy poco.|Para llamar al pueblo a volver a Dios después de una plaga que arrasó los campos.
+AMO|Amós, un pastor y cultivador de higos, sin formación de profeta.|Para denunciar que los ricos aplastaban a los pobres mientras hacían fiestas religiosas.
+OBA|Abdías, de quien casi no hay datos.|Para reclamarle a Edom, un pueblo vecino, que se alegrara de la caída de Jerusalén.
+JON|Es anónimo. Cuenta la historia del profeta Jonás.|Para mostrar que Dios también ama a quienes consideramos enemigos.
+MIC|Miqueas, un profeta de pueblo, de la misma época que Isaías.|Para denunciar a los poderosos que abusaban de la gente y anunciar un futuro de paz.
+NAM|Nahúm, de quien solo se conoce el pueblo donde nació.|Para darle alivio a un pueblo oprimido por Asiria, un imperio muy violento.
+HAB|Habacuc, un profeta que se anima a cuestionar a Dios.|Para preguntar por qué Dios permite la injusticia, y aprender a confiar mientras llega la respuesta.
+ZEP|Sofonías, profeta en tiempos del rey Josías.|Para advertir sobre las consecuencias de la injusticia y prometer un nuevo comienzo.
+HAG|Hageo, profeta después del regreso del exilio.|Para animar a la gente a terminar el templo, que había quedado a medio hacer.
+ZEC|Zacarías, sacerdote y profeta, compañero de Hageo.|Para darle esperanza a un pueblo que estaba reconstruyendo desde cero.
+MAL|Su nombre quiere decir "mi mensajero". No se sabe más de su autor.|Para sacudir a un pueblo que seguía con los ritos, pero ya sin ganas.
+MAT|La tradición se lo atribuye a Mateo, un cobrador de impuestos que siguió a Jesús.|Para mostrarles a lectores judíos que Jesús es el Mesías que esperaban.
+MRK|La tradición se lo atribuye a Marcos, compañero de Pedro.|Para contar quién es Jesús de forma directa, con más acción que discursos. Probablemente fue el primer evangelio.
+LUK|La tradición se lo atribuye a Lucas, un médico que viajó con Pablo.|Para contar la vida de Jesús con orden, después de investigar. Se lo dedica a alguien llamado Teófilo.
+JHN|La tradición se lo atribuye a Juan, uno de los doce discípulos.|Lo dice el propio libro: para que quien lo lea crea en Jesús y tenga vida.
+ACT|La tradición se lo atribuye a Lucas. Es la segunda parte de su evangelio.|Para contar qué hicieron los seguidores de Jesús después de su resurrección.
+ROM|Pablo, a cristianos de Roma que todavía no conocía.|Para presentarse y explicarles con calma lo central de la fe: Dios nos acepta por amor, no por méritos.
+1CO|Pablo, a la comunidad que había fundado en Corinto, una ciudad portuaria de Grecia.|Para responder sus preguntas y ayudarlos a dejar de pelearse entre ellos.
+2CO|Pablo, a la comunidad de Corinto, después de un conflicto con algunos de sus miembros.|Para recomponer la relación y mostrarles que la fuerza de Dios se ve en la debilidad.
+GAL|Pablo, a las comunidades de Galacia, en la actual Turquía.|Para corregir a quienes exigían cumplir la ley judía para ser cristianos. Está bastante enojado.
+EPH|Se presenta como carta de Pablo, escrita desde la cárcel. Algunos estudiosos creen que la escribió un discípulo.|Para explicar que Dios une a personas muy distintas en una sola familia.
+PHP|Pablo, preso, a una comunidad amiga de Filipos, en Grecia.|Para agradecerles la ayuda que le mandaron y animarlos a estar alegres.
+COL|Se presenta como carta de Pablo, escrita desde la cárcel. Algunos estudiosos creen que la escribió un discípulo.|Para recordarles que con Cristo alcanza y que no hacen falta reglas extra.
+1TH|Pablo, a una comunidad recién formada en Tesalónica, Grecia. Es de sus primeras cartas.|Para animarlos en medio de la persecución y consolar a los que estaban de duelo.
+2TH|Se presenta como carta de Pablo a la misma comunidad de Tesalónica.|Para calmar a los que creían que el fin del mundo era inminente.
+1TI|Se presenta como carta de Pablo a Timoteo, su joven colaborador.|Para orientarlo en cómo cuidar a la comunidad de Éfeso.
+2TI|Se presenta como carta de Pablo a Timoteo, escrita desde la cárcel y cerca de la muerte.|Para despedirse y pedirle que no tenga miedo ni vergüenza de su fe.
+TIT|Se presenta como carta de Pablo a Tito, otro colaborador.|Para ayudarlo a organizar las comunidades de la isla de Creta.
+PHM|Pablo, preso, a su amigo Filemón.|Para pedirle que reciba a Onésimo, un esclavo que había escapado, como a un hermano.
+HEB|No se sabe quién lo escribió.|Para animar a cristianos cansados que pensaban en abandonar la fe.
+JAS|La tradición se lo atribuye a Santiago, familiar de Jesús y líder en Jerusalén.|Para recordar que la fe se tiene que notar en la vida de todos los días.
+1PE|Se presenta como carta de Pedro, uno de los discípulos más cercanos de Jesús.|Para dar ánimo a cristianos que sufrían rechazo por su fe.
+2PE|Se presenta como carta de Pedro, a modo de despedida.|Para advertir sobre quienes engañaban a la comunidad.
+1JN|La tradición se la atribuye al apóstol Juan.|Para dar seguridad a una comunidad dividida y recordarle que amar es lo esencial.
+2JN|La escribe "el anciano", a quien la tradición identifica con Juan.|Para pedir que se amen y que tengan cuidado con los engaños.
+3JN|La escribe "el anciano", a quien la tradición identifica con Juan.|Para agradecerle a Gayo por recibir bien a los viajeros.
+JUD|La tradición se la atribuye a Judas, familiar de Jesús. No es Judas Iscariote.|Para poner en alerta a una comunidad en la que se habían metido falsos maestros.
+REV|Un cristiano llamado Juan, desterrado en la isla de Patmos.|Para dar esperanza a comunidades perseguidas por Roma, con imágenes y símbolos que ellas entendían.

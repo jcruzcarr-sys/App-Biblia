@@ -83,3 +83,9 @@ textarea{width:100%;border:1px solid var(--linea);border-radius:16px;padding:14p
 #aviso{position:fixed;left:50%;bottom:calc(var(--abajo) + 92px);transform:translate(-50%,16px);background:#1d2243;color:#fff;border-radius:22px;padding:11px 20px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.2s;z-index:9;width:max-content;max-width:88vw;text-align:center}#aviso.ver{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:350px){.botonera{grid-template-columns:1fr 1fr}.libros{gap:0 12px}}
+/* Explicación */
+.heroe.corto{min-height:0;padding-bottom:26px}.heroe.corto blockquote{padding:8px 0 0}.bajada{display:block;font:600 17px/1.45 "Nunito Sans",sans-serif;margin-top:14px;padding-top:14px;border-top:3px solid var(--sol)}
+.simple{font-size:calc(21px*var(--letra));font-weight:700;line-height:1.35;margin:24px 0 12px}.simple small{display:block;font-size:15px;color:var(--tenue);font-weight:600;margin-bottom:4px}.en-simple{font-weight:700;font-size:calc(18px*var(--letra));margin-bottom:12px}
+.pregunta-r{background:var(--papel);border-radius:18px;padding:5px 16px;margin:10px 0}.pregunta-r summary{min-height:44px;color:var(--tinta)}.pregunta-r p{font-size:calc(17px*var(--letra));line-height:1.55;padding-bottom:8px}dialog .pregunta-r{background:var(--suave)}.origen-libro{margin-bottom:20px}
+.preguntar{margin:26px 0 18px}.preguntar label{display:block;font-weight:700;margin-bottom:10px}.preguntar small{display:block;color:var(--tenue);font-size:14px;margin-top:8px}dialog .agregar input{background:var(--fondo)}
+.momento .pregunta-r{background:#00000040}.momento .pregunta-r summary{color:#fff}.direccion+.guia{margin-top:18px}.bajada{text-wrap:balance}

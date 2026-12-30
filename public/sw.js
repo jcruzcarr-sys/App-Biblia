@@ -10,7 +10,7 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname === '/fondo.jpg') return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || /^\/(fondo\.jpg|explicacion\.txt)$/.test(u.pathname)) return;
   if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).catch(() => caches.match('/'))); return; }
   // Los textos, paisajes y fondos se guardan la primera vez que se usan.
   if (/^\/(datos\/(rv|vbl|notas|titulos)|arte|fondos)/.test(u.pathname)) {
