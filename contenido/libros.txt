@@ -1,0 +1,66 @@
+GEN|Génesis|Gn|Ley|El comienzo de todo: la creación, la primera ruptura con Dios y la familia de Abraham, con quien Dios inicia su plan para bendecir al mundo.
+EXO|Éxodo|Éx|Ley|Dios libera a Israel de la esclavitud en Egipto por medio de Moisés, le da los diez mandamientos y viaja con él por el desierto.
+LEV|Levítico|Lv|Ley|Instrucciones sobre ofrendas, fiestas y pureza. Muestra a un pueblo aprendiendo a vivir cerca de un Dios santo.
+NUM|Números|Nm|Ley|Cuarenta años en el desierto, entre quejas y cuidados de Dios, antes de entrar a la tierra prometida.
+DEU|Deuteronomio|Dt|Ley|Los discursos de despedida de Moisés: recordar lo vivido, amar a Dios con todo y elegir la vida.
+JOS|Josué|Jos|Historia|Israel entra a la tierra prometida guiado por Josué, el sucesor de Moisés.
+JDG|Jueces|Jue|Historia|Una época caótica sin rey: el pueblo se aleja, sufre, clama, y Dios levanta líderes como Débora, Gedeón y Sansón.
+RUT|Rut|Rt|Historia|Una historia breve de lealtad entre Rut, extranjera y viuda, y su suegra Noemí. Rut será bisabuela de David.
+1SA|1 Samuel|1 S|Historia|Samuel, el rey Saúl y el joven David. Cuenta cómo Israel pasó a tener reyes.
+2SA|2 Samuel|2 S|Historia|El reinado de David, con sus victorias, sus errores graves y su arrepentimiento.
+1KI|1 Reyes|1 R|Historia|La sabiduría de Salomón, el templo, la división del reino y el profeta Elías.
+2KI|2 Reyes|2 R|Historia|El profeta Eliseo y la caída de los dos reinos, hasta el destierro en Babilonia.
+1CH|1 Crónicas|1 Cr|Historia|Repasa la historia desde Adán hasta David, con la mirada puesta en el templo y la adoración.
+2CH|2 Crónicas|2 Cr|Historia|De Salomón al exilio, contado para animar a quienes volvían a empezar.
+EZR|Esdras|Esd|Historia|El regreso del exilio y la reconstrucción del templo en Jerusalén.
+NEH|Nehemías|Neh|Historia|Nehemías reconstruye los muros de Jerusalén y ayuda al pueblo a volver a Dios.
+EST|Ester|Est|Historia|Una joven judía llega a ser reina de Persia y arriesga su vida para salvar a su pueblo.
+JOB|Job|Job|Poesía|Un hombre bueno lo pierde todo y le pregunta a Dios por qué. Un libro honesto sobre el sufrimiento.
+PSA|Salmos|Sal|Poesía|Ciento cincuenta oraciones y canciones para cada estado de ánimo: alegría, miedo, enojo, culpa y gratitud.
+PRO|Proverbios|Pr|Poesía|Frases breves y prácticas para vivir con sabiduría: el trabajo, las palabras, la amistad y el dinero.
+ECC|Eclesiastés|Ec|Poesía|Una reflexión sobre qué vale la pena en una vida que pasa rápido.
+SNG|Cantares|Cnt|Poesía|Poemas que celebran el amor entre un hombre y una mujer.
+ISA|Isaías|Is|Profetas mayores|Advertencias y un enorme consuelo: anuncia a un siervo que sufrirá por todos y una creación nueva.
+JER|Jeremías|Jr|Profetas mayores|El profeta que lloró por Jerusalén antes de su caída y anunció un nuevo pacto escrito en el corazón.
+LAM|Lamentaciones|Lm|Profetas mayores|Cinco poemas de duelo por Jerusalén destruida, con una luz de esperanza en el centro.
+EZK|Ezequiel|Ez|Profetas mayores|Visiones impactantes desde el exilio, como la de los huesos secos que vuelven a vivir.
+DAN|Daniel|Dn|Profetas mayores|Daniel y sus amigos se mantienen fieles en Babilonia. Incluye visiones sobre el futuro de los reinos.
+HOS|Oseas|Os|Profetas menores|El amor de Dios contado como el de un esposo que sigue amando a pesar de la infidelidad.
+JOL|Joel|Jl|Profetas menores|Tras una plaga de langostas, un llamado a volver a Dios y la promesa de su Espíritu para todos.
+AMO|Amós|Am|Profetas menores|Un pastor denuncia la injusticia contra los pobres y pide que la justicia corra como un río.
+OBA|Abdías|Abd|Profetas menores|El libro más corto del Antiguo Testamento: un mensaje contra el orgullo de Edom.
+JON|Jonás|Jon|Profetas menores|Un profeta que huye, un gran pez y un Dios que se compadece incluso de los enemigos.
+MIC|Miqueas|Mi|Profetas menores|Justicia, misericordia y humildad. Anuncia que de Belén saldrá un gobernante.
+NAM|Nahúm|Nah|Profetas menores|El anuncio del fin de Nínive, capital de un imperio cruel, y del refugio que Dios ofrece.
+HAB|Habacuc|Hab|Profetas menores|Un profeta discute con Dios por la injusticia y termina cantando con confianza.
+ZEP|Sofonías|Sof|Profetas menores|Advierte sobre el juicio y termina con Dios cantando de alegría por su pueblo.
+HAG|Hageo|Hag|Profetas menores|Anima a los que regresaron del exilio a terminar de reconstruir el templo.
+ZEC|Zacarías|Zac|Profetas menores|Visiones de restauración y la promesa de un rey humilde montado en un burrito.
+MAL|Malaquías|Mal|Profetas menores|Un diálogo con un pueblo desanimado. Cierra el Antiguo Testamento a la espera de alguien que vendrá.
+MAT|Mateo|Mt|Evangelios|La vida de Jesús contada para mostrar que cumple las promesas antiguas. Incluye el Sermón del Monte.
+MRK|Marcos|Mr|Evangelios|El evangelio más corto y ágil. Buen lugar para empezar a leer la Biblia.
+LUK|Lucas|Lc|Evangelios|Un relato cuidadoso que destaca a los pobres, las mujeres y los olvidados. Incluye la historia del hijo pródigo.
+JHN|Juan|Jn|Evangelios|Una mirada más íntima de quién es Jesús, a través de siete señales y largas conversaciones.
+ACT|Hechos|Hch|Historia de la iglesia|Cómo nació la iglesia y se extendió desde Jerusalén hasta Roma, con Pedro y Pablo.
+ROM|Romanos|Ro|Cartas de Pablo|La explicación más completa de Pablo sobre la fe, la gracia y la vida nueva.
+1CO|1 Corintios|1 Co|Cartas de Pablo|Consejos a una comunidad con muchos conflictos. Incluye el famoso capítulo del amor, el 13.
+2CO|2 Corintios|2 Co|Cartas de Pablo|La carta más personal de Pablo: habla de su debilidad y del consuelo de Dios.
+GAL|Gálatas|Gá|Cartas de Pablo|Una defensa apasionada de la libertad: Dios nos acepta por la fe, no por cumplir reglas.
+EPH|Efesios|Ef|Cartas de Pablo|Lo que Dios nos dio en Cristo y cómo vivirlo en comunidad, en casa y en el trabajo.
+PHP|Filipenses|Fil|Cartas de Pablo|Una carta llena de alegría escrita desde la cárcel.
+COL|Colosenses|Col|Cartas de Pablo|Cristo está por encima de todo, y eso cambia la vida cotidiana.
+1TH|1 Tesalonicenses|1 Ts|Cartas de Pablo|Ánimo a una iglesia joven y esperanza ante la muerte de los seres queridos.
+2TH|2 Tesalonicenses|2 Ts|Cartas de Pablo|Aclara dudas sobre el regreso de Jesús y anima a seguir trabajando.
+1TI|1 Timoteo|1 Ti|Cartas de Pablo|Consejos a un líder joven sobre cómo cuidar una comunidad.
+2TI|2 Timoteo|2 Ti|Cartas de Pablo|Una despedida: Pablo, cerca del final, le pide a Timoteo que siga firme.
+TIT|Tito|Tit|Cartas de Pablo|Instrucciones para organizar las iglesias de Creta y vivir haciendo el bien.
+PHM|Filemón|Flm|Cartas de Pablo|Una carta breve en la que Pablo pide recibir a un esclavo como a un hermano.
+HEB|Hebreos|He|Otras cartas|Muestra cómo Jesús lleva a su plenitud todo lo anterior. Incluye el capítulo de la fe, el 11.
+JAS|Santiago|Stg|Otras cartas|Muy práctica: la fe verdadera se nota en lo que uno hace y en cómo habla.
+1PE|1 Pedro|1 P|Otras cartas|Ánimo para quienes sufren por su fe.
+2PE|2 Pedro|2 P|Otras cartas|Una advertencia contra los engaños y una invitación a seguir creciendo.
+1JN|1 Juan|1 Jn|Otras cartas|Dios es luz y Dios es amor: quien lo conoce, ama.
+2JN|2 Juan|2 Jn|Otras cartas|Una nota corta sobre la verdad y el amor.
+3JN|3 Juan|3 Jn|Otras cartas|Un agradecimiento a Gayo por su hospitalidad.
+JUD|Judas|Jud|Otras cartas|Un llamado urgente a cuidar la fe. No la escribió Judas Iscariote.
+REV|Apocalipsis|Ap|Profecía|Visiones llenas de símbolos para dar esperanza a creyentes perseguidos: al final, Dios hace todo nuevo.

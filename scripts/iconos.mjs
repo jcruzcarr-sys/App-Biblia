@@ -1,0 +1,7 @@
+// Icono de la app: un libro abierto con el sol saliendo detrás.
+import sharp from 'sharp';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b3266"/><stop offset=".55" stop-color="#8a6596"/><stop offset=".82" stop-color="#f2a98c"/></linearGradient><radialGradient id="s" gradientUnits="userSpaceOnUse" cx="256" cy="300" r="230"><stop stop-color="#fff0c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffc48f" stop-opacity="0"/></radialGradient></defs>
+<rect width="512" height="512" fill="url(#c)"/><rect width="512" height="512" fill="url(#s)"/><circle cx="256" cy="300" r="74" fill="#fff3cf"/>
+<path d="M256 334C214 300 150 292 96 304V402C150 390 214 398 256 430C298 398 362 390 416 402V304C362 292 298 300 256 334Z" fill="#282446"/><path d="M256 320C216 286 156 278 108 288V384C158 376 216 384 256 414C296 384 354 376 404 384V288C356 278 296 286 256 320Z" fill="#fffaf0"/><path d="M256 322V412" stroke="#c9b8c8" stroke-width="5"/>
+<path d="M136 318C168 314 202 320 230 336M136 346C168 342 202 348 230 364M376 318C344 314 310 320 282 336M376 346C344 342 310 348 282 364" stroke="#c9b8c8" stroke-width="7" stroke-linecap="round" fill="none"/></svg>`;
+for (const [n, t] of [['icono-180', 180], ['icono-192', 192], ['icono-512', 512]]) await sharp(Buffer.from(svg), { density: 200 }).resize(t).png().toFile(`public/${n}.png`);

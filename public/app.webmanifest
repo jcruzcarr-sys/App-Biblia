@@ -1,0 +1,16 @@
+{
+  "name": "Luz Diaria",
+  "short_name": "Luz Diaria",
+  "description": "Una cita de la Biblia cada mañana y cada tarde, con la Biblia completa.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2b3266",
+  "theme_color": "#2b3266",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
