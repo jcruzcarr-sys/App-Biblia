@@ -23,7 +23,7 @@ npm test
 
 ## Publicar
 
-Está lista para Netlify (`netlify.toml`): compila con `npm run build` y publica `dist/`. La función `netlify/edge-functions/fondo.js` elige la imagen según la hora local.
+Está lista para Cloudflare Workers (`wrangler.jsonc`), en el plan gratis. Conectando este repositorio, compila con `npm run build` y publica con `npx wrangler deploy`. Los archivos de `dist/` se entregan gratis y sin límite; `cloudflare/fondo.js` solo elige la imagen y la explicación según la hora local.
 
 ## Editar
 

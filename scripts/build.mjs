@@ -18,7 +18,7 @@ writeFileSync('dist/datos/base.json', JSON.stringify({
 mkdirSync('dist/textos', { recursive: true });
 citas.forEach((c, i) => writeFileSync('dist' + archivoTexto(i), explicacion(c)));
 const listar = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? listar(p) : [p.slice(4)]; });
-const archivos = listar('dist').filter((f) => f !== '/sw.js' && !/^\/(fondos|textos)\//.test(f));
+const archivos = listar('dist').filter((f) => f !== '/sw.js' && f !== '/_headers' && !/^\/(fondos|textos)\//.test(f));
 const nucleo = archivos.filter((f) => !/^\/datos\/(rv|vbl|notas|titulos)/.test(f) && !/^\/arte\/[a-z-]+(?<!-m)\.jpg$/.test(f) && f !== '/index.html');
 const huella = createHash('sha1'); archivos.forEach((f) => huella.update(f).update(readFileSync('dist' + f)));
 const huellaDatos = createHash('sha1'); archivos.filter((f) => /^\/(datos|arte)\//.test(f)).forEach((f) => huellaDatos.update(readFileSync('dist' + f)));

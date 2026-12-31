@@ -6,7 +6,10 @@ import { armarCitas, explicacion, limpiar, LIBROS } from '../scripts/citas.mjs';
 import { ESCENAS } from '../scripts/escenas.mjs';
 import { leerReferencia, diasDelPlan, PLANES, buscar, B } from '../public/js/biblia.js';
 import { validarCopia, sumarDias } from '../public/js/estado.js';
-import fondo from '../netlify/edge-functions/fondo.js';
+import trabajador from '../cloudflare/fondo.js';
+
+const env = { ASSETS: { fetch: async (u) => new Response(new URL(u).pathname) } };
+const fondo = (req) => trabajador.fetch(req, env);
 
 const rv = JSON.parse(readFileSync('public/datos/rv.json')), vbl = JSON.parse(readFileSync('public/datos/vbl.json'));
 const libros = LIBROS.map((l) => ({ ...l, caps: rv[l.id].length }));
@@ -31,14 +34,12 @@ test('respeta el huso horario y el cambio de las 14 h', () => {
   assert.equal(ahoraEn(new Date('2026-12-30T17:00:00Z'), 'America/Argentina/Buenos_Aires').momento, 'pm');
   assert.doesNotThrow(() => archivoDeAhora('/fondo.jpg', new URLSearchParams('tz=../../x'), 'UTC'));
 });
-test('/fondo.jpg entrega el archivo del momento y nunca se guarda en caché', async (t) => {
-  t.mock.method(globalThis, 'fetch', async (u) => new Response(String(new URL(u).pathname)));
-  const r = await fondo(new Request('https://x.test/fondo.jpg?v=vbl&tz=UTC'), {});
+test('/fondo.jpg entrega el archivo del momento y nunca se guarda en caché', async () => {
+  const r = await fondo(new Request('https://x.test/fondo.jpg?v=vbl&tz=UTC'));
   assert.match(await r.text(), /^\/fondos\/vbl-\d{3}\.jpg$/); assert.equal(r.headers.get('cache-control'), 'no-store'); assert.equal(r.headers.get('content-type'), 'image/jpeg');
 });
-test('/explicacion.txt corresponde a la misma cita que el fondo', async (t) => {
-  t.mock.method(globalThis, 'fetch', async (u) => new Response(String(new URL(u).pathname)));
-  const [f, x] = await Promise.all(['fondo.jpg', 'explicacion.txt'].map((r) => fondo(new Request(`https://x.test/${r}?tz=UTC`), {})));
+test('/explicacion.txt corresponde a la misma cita que el fondo', async () => {
+  const [f, x] = await Promise.all(['fondo.jpg', 'explicacion.txt'].map((r) => fondo(new Request(`https://x.test/${r}?tz=UTC`))));
   assert.match(x.headers.get('content-type'), /text\/plain/); assert.equal((await f.text()).match(/\d{3}/)[0], (await x.text()).match(/\d{3}/)[0]);
 });
 test('de madrugada, el botón explica la cita que sigue en pantalla', () => {
